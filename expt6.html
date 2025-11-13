@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String Array Operations</title>
+</head>
+<body>
+
+  <h2>String Array Operations</h2>
+
+  <p><b>Initial Array:</b> ["apple", "banana", "cherry", "orange"]</p>
+
+  <input type="text" id="element" placeholder="Enter a string">
+  <br><br>
+
+  <button onclick="removeElement()">Remove String</button>
+  <button onclick="checkElement()">Check String</button>
+  <button onclick="emptyArray()">Empty Array</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Initial array
+    let fruits = ["apple", "banana", "cherry", "orange"];
+
+    // 1️⃣ Remove specific string from array
+    function removeElement() {
+      let value = document.getElementById("element").value.toLowerCase();
+      let index = fruits.indexOf(value);
+      if (index > -1) {
+        fruits.splice(index, 1); // removes the element
+        document.getElementById("result").innerHTML = 
+          "String '" + value + "' removed.<br>Updated Array: [" + fruits + "]";
+      } else {
+        document.getElementById("result").innerHTML = 
+          "String '" + value + "' not found in the array.";
+      }
+    }
+
+    // 2️⃣ Check if array contains a specific string
+    function checkElement() {
+      let value = document.getElementById("element").value.toLowerCase();
+      if (fruits.includes(value)) {
+        document.getElementById("result").innerHTML = 
+          "Array contains '" + value + "'.";
+      } else {
+        document.getElementById("result").innerHTML = 
+          "Array does not contain '" + value + "'.";
+      }
+    }
+
+    // 3️⃣ Empty the array
+    function emptyArray() {
+      fruits = []; // make array empty
+      document.getElementById("result").innerHTML = 
+        "Array emptied.<br>Current Array: [ ]";
+    }
+  </script>
+
+</body>
+</html>
+

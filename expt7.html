@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Set Operations in JavaScript</title>
+</head>
+<body>
+
+  <h2>Set Operations in JavaScript</h2>
+
+  <p><b>Set A:</b> {apple, mango, orange, banana}</p>
+  <p><b>Set B:</b> {apple, banana}</p>
+
+  <button onclick="showResults()">Show Results</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    // Function to find the union of two sets
+    function union(a, b) {
+      let unionSet = new Set(a); 
+      for (let i of b) {
+        unionSet.add(i);
+      }
+      return unionSet;
+    }
+
+    // Function to find the intersection of two sets
+    function intersection(setA, setB) {
+      let intersectionSet = new Set();
+      for (let i of setB) {
+        if (setA.has(i)) {
+          intersectionSet.add(i);
+        }
+      }
+      return intersectionSet;
+    }
+
+    // Function to find the difference between two sets
+    function difference(setA, setB) {
+      let differenceSet = new Set(setA);
+      for (let i of setB) {
+        differenceSet.delete(i);
+      }
+      return differenceSet;
+    }
+
+    // Function to check if setB is a subset of setA
+    function subset(setA, setB) {
+      for (let i of setB) {
+        if (!setA.has(i)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Creating two sets
+    const setA = new Set(['apple', 'mango', 'orange', 'banana']);
+    const setB = new Set(['apple', 'banana']);
+
+    function showResults() {
+      const result_union = union(setA, setB);
+      const result_intersection = intersection(setA, setB);
+      const result_difference = difference(setA, setB);
+      const result_subset = subset(setA, setB);
+
+      // Display results on the page
+      document.getElementById("output").innerText = 
+        "Union Result: {" + Array.from(result_union).join(", ") + "}\n" +
+        "Intersection Result: {" + Array.from(result_intersection).join(", ") + "}\n" +
+        "Difference Result: {" + Array.from(result_difference).join(", ") + "}\n" +
+        "Subset Result: " + result_subset;
+
+      // Also log to console
+      console.log("Union Result: ", result_union);
+      console.log("Intersection Result: ", result_intersection);
+      console.log("Difference Result: ", result_difference);
+      console.log("Subset Result: ", result_subset);
+    }
+  </script>
+
+</body>
+</html>

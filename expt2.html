@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiplication Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #cce7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      color: #003366;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #999;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      text-align: left;
+      font-weight: bold;
+      color: #222;
+      line-height: 1.6;
+      background-color: #f0f8ff;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Multiplication Table</h2>
+    <input type="number" id="number" placeholder="Enter a number">
+    <button onclick="generateTable()">Generate</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function generateTable() {
+      let num = document.getElementById("number").value;
+      let resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = ""; // clear previous result
+
+      if (num === "") {
+        resultDiv.innerHTML = "Please enter a number!";
+        return;
+      }
+
+      let n = parseInt(num);
+      let table = "";
+
+      for (let i = 1; i <= 10; i++) {
+        table += `${n} × ${i} = ${n * i}<br>`;
+      }
+
+      resultDiv.innerHTML = table;
+    }
+  </script>
+
+</body>
+</html>

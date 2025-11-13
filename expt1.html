@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Area Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #cce7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #003366;
+    }
+
+    .box {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background-color: #f0f8ff;
+    }
+
+    .box h3 {
+      color: #004080;
+      margin-bottom: 10px;
+    }
+
+    input {
+      display: block;
+      margin: 8px auto;
+      padding: 6px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #999;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Area Calculator</h2>
+
+    <div class="box">
+      <h3>Triangle</h3>
+      <input type="number" id="base" placeholder="Enter base">
+      <input type="number" id="height" placeholder="Enter height">
+      <button onclick="triangleArea()">Calculate</button>
+      <p id="resultTriangle"></p>
+    </div>
+
+    <div class="box">
+      <h3>Rectangle</h3>
+      <input type="number" id="length" placeholder="Enter length">
+      <input type="number" id="width" placeholder="Enter width">
+      <button onclick="rectangleArea()">Calculate</button>
+      <p id="resultRectangle"></p>
+    </div>
+
+    <div class="box">
+      <h3>Circle</h3>
+      <input type="number" id="radius" placeholder="Enter radius">
+      <button onclick="circleArea()">Calculate</button>
+      <p id="resultCircle"></p>
+    </div>
+  </div>
+
+  <script>
+    function triangleArea() {
+      let base = document.getElementById("base").value;
+      let height = document.getElementById("height").value;
+      let area = 0.5 * base * height;
+      document.getElementById("resultTriangle").innerText = "Area = " + area;
+    }
+
+    function rectangleArea() {
+      let length = document.getElementById("length").value;
+      let width = document.getElementById("width").value;
+      let area = length * width;
+      document.getElementById("resultRectangle").innerText = "Area = " + area;
+    }
+
+    function circleArea() {
+      let radius = document.getElementById("radius").value;
+      let area = Math.PI * radius * radius;
+      document.getElementById("resultCircle").innerText = "Area = " + area.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
